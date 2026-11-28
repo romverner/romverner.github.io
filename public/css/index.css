@@ -980,7 +980,7 @@ body {
 }
 
 /* CSS-only previews approximating each basemap (no tile fetch). */
-.map-layer-swatch.is-carto {
+.map-layer-swatch.is-positron {
     background: linear-gradient(135deg, #f5f6f7, #dfe3e6);
 }
 

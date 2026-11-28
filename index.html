@@ -3,18 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>romv - philly bike router</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="public/css/index.css" />
+    <title>Roman Verner</title>
+    <meta name="description" content="Roman Verner — software developer in Philadelphia.">
+    <script>
+        // ponytail: old shared bike-route links pointed at the root (/#r=...); forward them to the map.
+        if (/(?:^|[#&])r=/.test(location.hash)) location.replace('map.html' + location.hash);
+    </script>
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --muted: #6b6b6b;
+            --line: #e8e8e8;
+            --accent: #1b5e20;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--ink);
+            font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 72px 20px 48px;
+        }
+        h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+        .tagline { color: var(--muted); margin: 0 0 28px; }
+        h2 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin: 48px 0 8px;
+        }
+        a { color: var(--accent); }
+        ul { list-style: none; padding: 0; margin: 0; }
+        .projects li { border-top: 1px solid var(--line); }
+        .projects li:last-child { border-bottom: 1px solid var(--line); }
+        .projects a {
+            display: block;
+            padding: 16px 0;
+            color: inherit;
+            text-decoration: none;
+        }
+        .projects a:hover strong, .projects a:focus-visible strong { color: var(--accent); }
+        .projects strong { font-weight: 600; }
+        .projects span { display: block; color: var(--muted); font-size: 0.95rem; }
+        .links { display: flex; gap: 20px; flex-wrap: wrap; }
+    </style>
 </head>
 <body>
-    <div id="map">
+    <main>
+        <h1>Roman Verner</h1>
+        <p class="tagline">Software developer · Philadelphia, PA</p>
 
-    </div>
+        <p>
+            Hey! I'm a software developer at Canyon Runner, though I suppose
+            prompt author and QC analyst are more accurate these days. Much of
+            my day-to-day work is private, but I do enjoy working on and
+            building my own sites and tools in my spare time. My projects that
+            are still live and accessible on the web are outlined below (with
+            no plans for them to go anywhere, just in case you decide to use
+            them).
+        </p>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="public/js/index.js"></script>
-    <script src="public/js/map.js"></script>
-    <script src="public/js/route.js"></script>
+        <h2>Projects</h2>
+        <ul class="projects">
+            <li><a href="https://www.legiblephilly.org">
+                <strong>legiblephilly</strong>
+                <span>Plain-language summaries of Philadelphia City Council bills and resolutions, plus related Pennsylvania and local authority info.</span>
+            </a></li>
+            <li><a href="https://bunkhouse.app">
+                <strong>bunkhouse</strong>
+                <span>Recurring trip and party planning.</span>
+            </a></li>
+            <li><a href="https://xptracker.app">
+                <strong>xptracker</strong>
+                <span>Keep your resumes and job applications organized.</span>
+            </a></li>
+            <li><a href="map.html">
+                <strong>Philly bike router</strong>
+                <span>A safety-aware bike route planner for Philadelphia and its neighboring counties.</span>
+            </a></li>
+        </ul>
+
+        <h2>Elsewhere</h2>
+        <ul class="links">
+            <li><a href="https://github.com/romverner">GitHub</a></li>
+            <li><a href="https://dev.to/romverner">dev.to</a></li>
+        </ul>
+    </main>
 </body>
 </html>

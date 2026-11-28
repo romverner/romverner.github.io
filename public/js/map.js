@@ -6,13 +6,12 @@ const ESRI_ATTR = 'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geograph
 
 MAP.CONFIG = {
     basemaps: {
-        // CARTO Positron: muted out of the box — no per-frame CSS
-        // desaturation filter needed (expensive on weak GPUs).
-        carto: {
+        // OpenFreeMap Positron: same muted look CARTO had, but keyless and
+        // vector (crisp at every zoom). Rendered by MapLibre GL inside Leaflet.
+        positron: {
             label: 'Clean',
-            url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
+            style: 'https://tiles.openfreemap.org/styles/positron',
+            attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             maxZoom: 20,
         },
         osm: {
@@ -23,7 +22,7 @@ MAP.CONFIG = {
             maxZoom: 19,
         },
         // maxNativeZoom lets Leaflet overzoom (upscale) past the imagery's
-        // native limit so switching from a deeper basemap (carto reaches 20)
+        // native limit so switching from a deeper basemap (positron reaches 20)
         // never shows a blank grid.
         satellite: {
             label: 'Satellite',
@@ -82,7 +81,7 @@ MAP.CONFIG = {
 MAP.SETTINGS_KEY = 'romv-settings';
 
 MAP.loadSettings = () => {
-    const defaults = { basemap: 'carto', reduceTransparency: false, throttleTiles: false };
+    const defaults = { basemap: 'positron', reduceTransparency: false, throttleTiles: false };
     try {
         return { ...defaults, ...JSON.parse(localStorage.getItem(MAP.SETTINGS_KEY) || '{}') };
     } catch (_) {
@@ -99,7 +98,7 @@ MAP.saveSettings = (settings) => {
 };
 
 MAP.applyBasemap = (map, key) => {
-    const bm = MAP.CONFIG.basemaps[key] || MAP.CONFIG.basemaps.carto;
+    const bm = MAP.CONFIG.basemaps[key] || MAP.CONFIG.basemaps.positron;
     if (MAP.tileLayer) map.removeLayer(MAP.tileLayer);
     if (MAP.tileOverlay) { map.removeLayer(MAP.tileOverlay); MAP.tileOverlay = null; }
     // Weak-device tile budget (opt-in via settings): hold tile requests until
@@ -117,7 +116,9 @@ MAP.applyBasemap = (map, key) => {
         updateWhenIdle: throttle,
         updateWhenZooming: !throttle,
     };
-    MAP.tileLayer = L.tileLayer(bm.url, opts).addTo(map);
+    MAP.tileLayer = (bm.style
+        ? L.maplibreGL({ style: bm.style, attribution: bm.attribution })
+        : L.tileLayer(bm.url, opts)).addTo(map);
     // Optional transparent label layer (e.g. satellite + street names). Shares
     // the tilePane with the base, so it stays beneath the coverage mask and
     // vector overlays; added second, so labels render above the imagery.
